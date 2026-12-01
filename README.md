@@ -8,6 +8,9 @@ Stajımda kendi veri setimi hazırlayıp sıfırdan bir nesne tespit modeli eği
 
 ## İzlediğim yol
 1. **Veri seti:** 134 kedi fotoğrafını Roboflow'da tek tek etiketledim (tek sınıf: `CatDetection`) ve YOLO formatında dışa aktardım. Görselleri train/valid/test olarak 94 / 27 / 13 şeklinde ayırdım.
+
+   ![Roboflow'da etiketleme](ekran-goruntuleri/roboflow-etiketleme.png)
+
 2. **Veri çoğaltma (augmentation):** Veri az olduğu için her teknik için ayrı bir OpenCV scripti yazdım:
    - Gaussian blur (15x15)
    - Parlaklık (+50)
@@ -16,6 +19,12 @@ Stajımda kendi veri setimi hazırlayıp sıfırdan bir nesne tespit modeli eği
    - %2 tuz-biber gürültüsü
    - Yatay çevirme
    - 30° döndürme
+
+   Örnek: yatay çevirme (solda orijinal, sağda çevrilmiş) ve parlaklık artırma (solda orijinal, sağda +50 parlaklık)
+
+   ![Yatay çevirme](ekran-goruntuleri/augmentation-flip.webp)
+   ![Parlaklık artırma](ekran-goruntuleri/augmentation-brightness.webp)
+
 3. **Eğitim:** Önceden eğitilmiş `yolo11n.pt` modelini kendi veri setimle 50 epoch boyunca, 640 piksel görsel boyutuyla eğittim (transfer learning).
 4. **Test ve arayüz:** Eğitilen modeli önce tek tek görsellerde denedim. Ardından Streamlit ile kullanıcının fotoğraf yükleyip "Tespit Yap" butonuna bastığında kedilerin kutu içine alındığı ve sayıldığı basit bir web arayüzü yaptım.
 
